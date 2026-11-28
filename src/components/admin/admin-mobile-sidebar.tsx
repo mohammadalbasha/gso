@@ -6,7 +6,15 @@ import { AdminNav } from "@/components/admin/admin-nav";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-export function AdminMobileSidebar() {
+interface AdminMobileSidebarProps {
+  email: string;
+  signOutAction: () => Promise<void>;
+}
+
+export function AdminMobileSidebar({
+  email,
+  signOutAction,
+}: AdminMobileSidebarProps) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -15,7 +23,7 @@ export function AdminMobileSidebar() {
         <Button
           variant="ghost"
           size="icon"
-          className="md:hidden"
+          className="text-white hover:bg-white/10 hover:text-white md:hidden"
           aria-label="Open admin navigation"
         >
           <Menu className="h-5 w-5" />
@@ -27,10 +35,19 @@ export function AdminMobileSidebar() {
       >
         <SheetTitle className="sr-only">Admin navigation</SheetTitle>
         <div className="border-b border-white/10 px-6 py-6">
-          <p className="text-3xl font-bold tracking-tight text-secondary-400">GSO</p>
-          <p className="mt-1 text-sm text-white/70">Content dashboard</p>
+          <p className="text-sm text-white/70">Signed in</p>
+          <p className="mt-1 font-medium">{email}</p>
         </div>
         <AdminNav onNavigate={() => setOpen(false)} />
+        <form action={signOutAction} className="mt-auto border-t border-white/10 p-3">
+          <Button
+            type="submit"
+            variant="outline"
+            className="w-full border-white/20 bg-transparent text-white hover:bg-white/10 hover:text-white"
+          >
+            Sign out
+          </Button>
+        </form>
       </SheetContent>
     </Sheet>
   );
