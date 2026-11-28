@@ -29,7 +29,11 @@ const links = [
   { href: "/admin/site", label: "Site text", icon: FileText },
 ];
 
-export function AdminNav() {
+interface AdminNavProps {
+  onNavigate?: () => void;
+}
+
+export function AdminNav({ onNavigate }: AdminNavProps) {
   const pathname = usePathname();
   return (
     <nav className="flex flex-1 flex-col gap-1 px-3 py-4">
@@ -41,6 +45,7 @@ export function AdminNav() {
           <Link
             key={link.href}
             href={link.href}
+            onClick={() => onNavigate?.()}
             className={cn(
               "flex items-center gap-3 rounded-md px-3 py-2 text-sm",
               active
