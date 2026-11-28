@@ -8,6 +8,7 @@ const sections = [
   { title: "PDFs", href: "/admin/documents", description: "Upload the main company's PDFs, grouped under section titles." },
   { title: "Licenses", href: "/admin/licenses", description: "Add the licenses shown on the Licenses page, each with a title and a PDF." },
   { title: "Branches", href: "/admin/branches", description: "Update addresses, phones, and which branches are open." },
+  { title: "Users", href: "/admin/users", description: "View all users and control who can access this dashboard." },
   { title: "Site text", href: "/admin/site", description: "Edit the homepage, about text, phones, and email." },
 ];
 

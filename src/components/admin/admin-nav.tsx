@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   MapPin,
   Package,
+  Users,
   Wrench,
 } from "lucide-react";
 import { usePathname } from "next/navigation";
@@ -24,6 +25,7 @@ const links = [
   { href: "/admin/documents", label: "PDFs", icon: Files },
   { href: "/admin/licenses", label: "Licenses", icon: BadgeCheck },
   { href: "/admin/branches", label: "Branches", icon: MapPin },
+  { href: "/admin/users", label: "Users", icon: Users },
   { href: "/admin/site", label: "Site text", icon: FileText },
 ];
 
