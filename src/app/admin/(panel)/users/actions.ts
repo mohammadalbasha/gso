@@ -75,6 +75,32 @@ export async function createDashboardUser(formData: FormData) {
   redirect("/admin/users?success=created-user");
 }
 
+export async function updateDashboardUserPassword(formData: FormData) {
+  const targetUserId = String(formData.get("user_id") ?? "").trim();
+  const password = String(formData.get("password") ?? "");
+
+  if (!targetUserId) {
+    redirect("/admin/users?error=password-invalid");
+  }
+  if (password.length < 8) {
+    redirect("/admin/users?error=password-short");
+  }
+
+  await requireAdminUser();
+  const service = createServiceClient();
+
+  const { error } = await service.auth.admin.updateUserById(targetUserId, {
+    password,
+  });
+
+  if (error) {
+    redirect("/admin/users?error=password-save");
+  }
+
+  revalidatePath("/admin/users");
+  redirect("/admin/users?success=password-updated");
+}
+
 export async function setUserDashboardRole(formData: FormData) {
   const targetUserId = String(formData.get("user_id") ?? "").trim();
   const intent = String(formData.get("intent") ?? "");

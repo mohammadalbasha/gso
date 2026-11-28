@@ -1,7 +1,12 @@
 import { createClient } from "@/lib/supabase/server";
 import { createServiceClient } from "@/lib/supabase/service";
 import { Button } from "@/components/ui/button";
-import { createDashboardUser, setUserDashboardRole } from "./actions";
+import { SetPasswordButton } from "@/components/admin/set-password-button";
+import {
+  createDashboardUser,
+  setUserDashboardRole,
+  updateDashboardUserPassword,
+} from "./actions";
 
 export const dynamic = "force-dynamic";
 
@@ -20,6 +25,7 @@ const successMessages: Record<string, string> = {
   demoted: "User role updated to regular user.",
   "created-user": "User created successfully.",
   "created-admin": "User created and granted admin access.",
+  "password-updated": "Password updated successfully.",
 };
 
 const errorMessages: Record<string, string> = {
@@ -30,6 +36,9 @@ const errorMessages: Record<string, string> = {
   "create-password": "Password must be at least 8 characters.",
   "create-exists": "A user with this email already exists.",
   "create-save": "Could not create user. Please try again.",
+  "password-invalid": "Could not read the password update request.",
+  "password-short": "Password must be at least 8 characters.",
+  "password-save": "Could not update password. Please try again.",
 };
 
 function labelDate(value: string) {
@@ -152,11 +161,11 @@ export default async function UsersAdminPage({
         </p>
       ) : (
         <div className="overflow-hidden rounded-xl border border-gray-300 bg-white">
-          <div className="grid grid-cols-[minmax(220px,1.8fr)_minmax(190px,1.1fr)_110px_170px] gap-3 border-b border-gray-200 bg-gray-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-600">
+          <div className="hidden gap-3 border-b border-gray-200 bg-gray-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-gray-600 md:grid md:grid-cols-[minmax(220px,1.6fr)_minmax(160px,1fr)_90px_minmax(240px,1.2fr)]">
             <p>Email</p>
             <p>Created</p>
             <p>Role</p>
-            <p className="text-right">Action</p>
+            <p className="text-right">Actions</p>
           </div>
           {users.length === 0 ? (
             <p className="px-4 py-4 text-sm text-gray-700">No users found in Supabase Auth.</p>
@@ -170,7 +179,7 @@ export default async function UsersAdminPage({
               return (
                 <div
                   key={user.id}
-                  className="grid grid-cols-[minmax(220px,1.8fr)_minmax(190px,1.1fr)_110px_170px] items-center gap-3 border-b border-gray-200 px-4 py-3 text-sm last:border-0"
+                  className="grid gap-3 border-b border-gray-200 px-4 py-3 text-sm last:border-0 md:grid-cols-[minmax(220px,1.6fr)_minmax(160px,1fr)_90px_minmax(240px,1.2fr)] md:items-center"
                 >
                   <div>
                     <p className="font-medium text-gray-900">{user.email}</p>
@@ -187,7 +196,12 @@ export default async function UsersAdminPage({
                       {user.isAdmin ? "Admin" : "User"}
                     </span>
                   </p>
-                  <div className="flex justify-end">
+                  <div className="flex flex-wrap justify-start gap-2 md:justify-end">
+                    <SetPasswordButton
+                      action={updateDashboardUserPassword}
+                      userId={user.id}
+                      email={user.email}
+                    />
                     {user.isAdmin ? (
                       <form action={setUserDashboardRole}>
                         <input type="hidden" name="user_id" value={user.id} />
